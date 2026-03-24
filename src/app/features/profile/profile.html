@@ -1,0 +1,35 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <button class="btn-back" (click)="goBack()">
+      <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg>
+      Back to Dashboard
+    </button>
+  </div>
+
+  <div class="profile-content">
+    <div class="profile-card">
+      <app-avatar [user]="currentUser" size="xlarge"></app-avatar>
+
+      <h1 class="profile-name">{{ currentUser?.username || 'Unknown User' }}</h1>
+      <p class="profile-role">{{ getRoleDisplayName() }}</p>
+
+      <div class="profile-details">
+        <div class="detail-item">
+          <span class="detail-label">Email</span>
+          <span class="detail-value">{{ currentUser?.email || 'N/A' }}</span>
+        </div>
+        
+        <div class="detail-item" *ngIf="currentUser?.profile">
+          <span class="detail-label">Profile Picture</span>
+          <span class="detail-value profile-url">{{ currentUser?.profile }}</span>
+        </div>
+      </div>
+
+      <div class="dev-note">
+        <p><strong>ℹ️ Profile pictures are set during signup and cannot be edited.</strong></p>
+      </div>
+    </div>
+  </div>
+</div>

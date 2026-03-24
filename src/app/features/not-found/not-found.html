@@ -1,0 +1,36 @@
+<div class="not-found-container">
+  <div class="not-found-content">
+    <div class="error-code">404</div>
+    <h1 class="error-title">Page Not Found</h1>
+    <p class="error-message">
+      Sorry, the page you're looking for doesn't exist or has been moved.
+    </p>
+    
+    <div class="error-actions">
+      <button class="btn-primary" (click)="goHome()">
+        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        Go to Home
+      </button>
+      <button class="btn-secondary" (click)="goBack()">
+        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Go Back
+      </button>
+    </div>
+
+    <div class="illustration">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="80" stroke="#e2e8f0" stroke-width="2" fill="#f7fafc"/>
+        <path d="M70 90 Q100 70 130 90" stroke="#cbd5e0" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <circle cx="75" cy="85" r="8" fill="#a0aec0"/>
+        <circle cx="125" cy="85" r="8" fill="#a0aec0"/>
+        <path d="M75 130 Q100 150 125 130" stroke="#cbd5e0" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+  </div>
+</div>

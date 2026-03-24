@@ -1,0 +1,158 @@
+.profile-container {
+  min-height: 100vh;
+  background-color: #f7fafc;
+  padding: 2rem;
+}
+.profile-url {
+  word-break: break-all;
+  font-size: 0.875rem;
+  color: #3b82f6;
+}
+s
+
+.profile-header {
+  max-width: 800px;
+  margin: 0 auto 2rem;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  color: #4a5568;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-back:hover {
+  background-color: #f7fafc;
+  border-color: #cbd5e0;
+}
+
+.btn-back .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.profile-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 12px;
+  padding: 3rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-text {
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+}
+
+.profile-name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 0.5rem 0;
+}
+
+.profile-role {
+  font-size: 1.125rem;
+  color: #667eea;
+  font-weight: 600;
+  margin: 0 0 2rem 0;
+}
+
+.profile-details {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  text-align: left;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 0.9375rem;
+}
+
+.detail-value {
+  color: #2d3748;
+  font-size: 0.9375rem;
+}
+
+.dev-note {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: #fef5e7;
+  border-left: 4px solid #f39c12;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.dev-note p {
+  margin: 0;
+  color: #7d6608;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .profile-container {
+    padding: 1rem;
+  }
+
+  .profile-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .avatar-text {
+    font-size: 2.5rem;
+  }
+
+  .profile-name {
+    font-size: 1.5rem;
+  }
+
+  .detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}

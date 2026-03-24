@@ -1,0 +1,244 @@
+<!-- Main Container -->
+<div class="issue-details-container">
+  
+  <!-- Sidebar -->
+  <app-sidebar
+    [userProfile]="userProfile"
+    [menuItems]="menuItems">
+  </app-sidebar>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-container">
+      <i class="fas fa-spinner fa-spin loading-icon"></i>
+      <p>Loading issue details...</p>
+    </div>
+
+    <!-- Issue Details -->
+    <div *ngIf="!isLoading && issue" class="details-wrapper">
+      
+      <!-- Breadcrumb Navigation -->
+      <div class="breadcrumb">
+        <a [routerLink]="['/dashboard/owner']" class="breadcrumb-link">
+          Project Dashboard
+        </a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">Issue Details</span>
+      </div>
+
+      <!-- Two Column Layout -->
+      <div class="content-layout">
+        
+        <!-- Left Panel - Issue Details -->
+        <div class="left-panel">
+          <form [formGroup]="editIssueForm">
+            
+            <!-- Issue Summary/Title -->
+            <div class="title-section">
+              <h1 *ngIf="!isEditMode" class="issue-title">{{ issue.summary }}</h1>
+              <input 
+                *ngIf="isEditMode"
+                type="text"
+                formControlName="summary"
+                class="title-input"
+                placeholder="Issue Summary"
+              />
+              <small *ngIf="isEditMode && hasError('summary', 'required')" class="error-text">
+                Summary is required
+              </small>
+            </div>
+
+            <!-- Description Section -->
+            <div class="section description-section">
+              <label class="section-label">Description :</label>
+              <p *ngIf="!isEditMode" class="description-text">
+                {{ issue.description || 'No description provided.' }}
+              </p>
+              <textarea 
+                *ngIf="isEditMode"
+                formControlName="description"
+                class="description-input"
+                rows="4"
+                placeholder="Enter issue description"
+              ></textarea>
+            </div>
+
+            <!-- Details Grid -->
+            <div class="details-grid">
+              
+              <!-- Left Column -->
+              <div class="details-column">
+                
+                <!-- Type -->
+                <div class="detail-item">
+                  <label class="detail-label">Type</label>
+                  <span *ngIf="!isEditMode" class="detail-value">{{ issue.type }}</span>
+                  <select *ngIf="isEditMode" formControlName="type" class="detail-select">
+                    <option *ngFor="let option of typeOptions" [value]="option.value">
+                      {{ option.label }}
+                    </option>
+                  </select>
+                </div>
+
+                <!-- Tags -->
+                <div class="detail-item">
+                  <label class="detail-label">Tags</label>
+                  <span *ngIf="!isEditMode" class="tag-badge">{{ issue.tags || 'No tags' }}</span>
+                  <input 
+                    *ngIf="isEditMode"
+                    type="text"
+                    formControlName="tags"
+                    class="detail-input"
+                    placeholder="e.g., Delivery/Feature"
+                  />
+                </div>
+
+                <!-- Story Points -->
+                <div class="detail-item">
+                  <label class="detail-label">Story Points</label>
+                  <span *ngIf="!isEditMode" class="detail-value">{{ issue.storyPoint || 'N/A' }}</span>
+                  <input 
+                    *ngIf="isEditMode"
+                    type="number"
+                    formControlName="storyPoint"
+                    class="detail-input"
+                    placeholder="Story points"
+                  />
+                </div>
+              </div>
+
+              <!-- Right Column -->
+              <div class="details-column">
+                
+                <!-- Sprint -->
+                <div class="detail-item">
+                  <label class="detail-label">Sprint</label>
+                  <span *ngIf="!isEditMode" class="detail-value">{{ issue.sprint || 'N/A' }}</span>
+                  <input 
+                    *ngIf="isEditMode"
+                    type="text"
+                    formControlName="sprint"
+                    class="detail-input"
+                    placeholder="Sprint number"
+                  />
+                </div>
+
+                <!-- Priority -->
+                <div class="detail-item">
+                  <label class="detail-label">Priority</label>
+                  <span 
+                    *ngIf="!isEditMode"
+                    class="priority-value" 
+                    [style.color]="getPriorityColor(issue.priority)">
+                    {{ issue.priority }}
+                  </span>
+                  <select *ngIf="isEditMode" formControlName="priority" class="detail-select">
+                    <option *ngFor="let option of priorityOptions" [value]="option.value">
+                      {{ option.label }}
+                    </option>
+                  </select>
+                </div>
+
+                <!-- Due Date (only in edit mode) -->
+                <div *ngIf="isEditMode" class="detail-item">
+                  <label class="detail-label">Due Date</label>
+                  <input 
+                    type="date"
+                    formControlName="dueDate"
+                    class="detail-input"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons (only in edit mode) -->
+            <div *ngIf="isEditMode" class="action-buttons">
+              <button 
+                type="button"
+                class="save-button"
+                [disabled]="editIssueForm.invalid || isSaving"
+                (click)="onSaveUpdates()">
+                <i *ngIf="isSaving" class="fas fa-spinner fa-spin"></i>
+                <span *ngIf="!isSaving">Save Changes</span>
+                <span *ngIf="isSaving">Saving...</span>
+              </button>
+              <button 
+                type="button"
+                class="cancel-button"
+                [disabled]="isSaving"
+                (click)="onCancelEdit()">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Panel - Metadata -->
+        <div class="right-panel">
+          
+          <!-- Edit Issue Button -->
+          <button 
+            *ngIf="!isEditMode"
+            class="edit-button"
+            (click)="toggleEditMode()">
+            <i class="fas fa-edit"></i>
+            Edit Issue
+          </button>
+
+          <!-- Metadata Info -->
+          <div class="metadata-section">
+            
+            <!-- Status -->
+            <div class="metadata-item">
+              <label class="metadata-label">Status</label>
+              <span *ngIf="!isEditMode" class="metadata-value">{{ issue.status }}</span>
+              <select *ngIf="isEditMode" formControlName="status" class="metadata-select">
+                <option *ngFor="let option of statusOptions" [value]="option.value">
+                  {{ option.label }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Assignee in Right Panel Metadata (View Mode) -->
+            <div class="metadata-item">
+              <label class="metadata-label">Assignee</label>
+              <span *ngIf="!isEditMode" class="metadata-value">
+                {{ issue.assignee?.username || 'Unassigned' }}
+              </span>
+              <select *ngIf="isEditMode" formControlName="assignee" class="metadata-select">
+                <option [ngValue]="null">Unassigned</option>
+                <option *ngFor="let assignee of assignees" [ngValue]="assignee.id">
+                  {{ assignee.username }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Created On -->
+            <div class="metadata-item">
+              <label class="metadata-label">Created On</label>
+              <span class="metadata-value">{{ formatDate(issue.createdAt) }}</span>
+            </div>
+
+            <!-- Last Updated -->
+            <div class="metadata-item">
+              <label class="metadata-label">Last Updated</label>
+              <span class="metadata-value">{{ formatDateTime(issue.updatedAt) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="!isLoading && !issue" class="error-container">
+      <i class="fas fa-exclamation-circle error-icon"></i>
+      <p>Issue not found</p>
+      <button class="back-button" (click)="goBackToDashboard()">
+        <i class="fas fa-arrow-left"></i>
+        Back to Dashboard
+      </button>
+    </div>
+  </div>
+</div>

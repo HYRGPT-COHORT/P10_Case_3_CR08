@@ -1,0 +1,123 @@
+@import '../login/login.css';
+
+.optional-label {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.field-hint {
+  font-size: 0.875rem;
+  color: #6b7280; /* ✅ Updated */
+  margin-top: 0.25rem;
+}
+
+.profile-preview {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: #f9fafb; /* ✅ Updated light bg */
+  border-radius: 8px;
+}
+
+.preview-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4b5563; /* ✅ Updated */
+}
+
+.preview-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Additional styles for signup */
+.role-options {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.role-card {
+  position: relative;
+  display: block;
+  padding: 1rem;
+  border: 2px solid #e5e7eb; /* ✅ Updated border */
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.role-card:hover {
+  border-color: #f59e0b; /* ✅ Orange on hover */
+  background-color: #fffbf5; /* ✅ Light orange bg */
+}
+
+.role-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.role-input:checked + .role-content {
+  border-color: #f59e0b; /* ✅ Orange when selected */
+}
+
+.role-input:checked + .role-content .role-check {
+  opacity: 1;
+}
+
+.role-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.role-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.role-label {
+  font-weight: 600;
+  color: #1f2937; /* ✅ Updated */
+  font-size: 0.9375rem;
+}
+
+.role-check {
+  width: 20px;
+  height: 20px;
+  color: #f59e0b; /* ✅ Orange checkmark */
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.role-description {
+  font-size: 0.8125rem;
+  color: #6b7280; /* ✅ Updated */
+  margin: 0;
+}
+
+.role-input:checked ~ .role-card {
+  border-color: #f59e0b; /* ✅ Orange */
+  background-color: #fffbf5; /* ✅ Light orange bg */
+}
+
+/* Adjust auth card for signup form */
+.auth-card {
+  max-width: 480px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 2rem 1.25rem;
+  }
+}

@@ -1,0 +1,24 @@
+<header class="dashboard-header">
+  <div class="header-search">
+    <i class="fas fa-search search-icon"></i>
+    <input 
+      type="text" 
+      class="search-input"
+      [placeholder]="searchPlaceholder"
+      [(ngModel)]="searchText"
+      (input)="onSearchChange()"
+    />
+    <button 
+      *ngIf="searchText" 
+      class="clear-btn"
+      (click)="clearSearch()"
+      type="button"
+    >
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div class="header-title">
+    <h1>{{ title }}</h1>
+  </div>
+</header>

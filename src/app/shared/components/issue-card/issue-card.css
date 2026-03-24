@@ -1,0 +1,153 @@
+
+.issue-card {
+  background: #FFF9F0; /* Light beige/cream background */
+  border-radius: 8px;
+  padding: 18px;
+  min-height: 170px; /* ✅ Increased from ~100px */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.issue-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ✅ NEW: Card Header - ID + Date on same line */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+/* ✅ UPDATED: Issue ID - Changed format to "Id: X" */
+.issue-id {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+/* ✅ UPDATED: Date moved to header, styled smaller */
+.issue-date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: #6C757D;
+}
+
+.issue-date i {
+  font-size: 0.75rem;
+}
+
+.issue-date.overdue {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.issue-date.overdue i {
+  color: #ef4444;
+}
+
+/* ✅ UPDATED: Title - Made bold, larger */
+.issue-title {
+  font-size: 1rem;
+  font-weight: 700; /* Bold */
+  color: #212529;
+  margin: 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ✅ NEW: Description field - Gray, 2-3 lines with ellipsis */
+.issue-description {
+  font-size: 0.875rem;
+  color: #6C757D;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Show max 3 lines */
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ✅ UPDATED: Footer - Better layout for assignee + priority */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto; /* Push to bottom of card */
+  padding-top: 8px;
+}
+
+/* ✅ UPDATED: Assignee Section - Avatar + Name together */
+.assignee-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+
+
+.assignee-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+
+.assignee-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #212529;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assignee-name.unassigned {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* ✅ UPDATED: Priority Badge - New colors for HIGH/MEDIUM/LOW */
+.priority-badge {
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: capitalize;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* ✅ Priority color overrides (fallback if enum colors don't match) */
+.priority-badge.priority-high {
+  background-color: #DC3545 !important; /* Deep red */
+}
+
+.priority-badge.priority-medium {
+  background-color: #FFC107 !important; /* Orange/amber */
+}
+
+.priority-badge.priority-low {
+  background-color: #28A745 !important; /* Green */
+}

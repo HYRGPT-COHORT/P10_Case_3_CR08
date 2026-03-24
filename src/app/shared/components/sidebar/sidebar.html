@@ -1,0 +1,64 @@
+<aside class="sidebar">
+
+  <!-- User Profile Section -->
+  <div class="sidebar-profile">
+    <div class="profile-avatar">
+      <img 
+        *ngIf="userProfile?.profile" 
+        [src]="userProfile?.profile" 
+        [alt]="userProfile?.name"
+        class="avatar-img"
+      />
+      <div *ngIf="!userProfile?.profile" class="avatar-placeholder">
+        {{ getUserInitials() }}
+      </div>
+    </div>
+    
+    <h3 class="profile-name">{{ userProfile?.name }}</h3>
+    <p class="profile-email">{{ userProfile?.email }}</p>
+    
+    <!-- Stats Section -->
+    <div class="profile-stats" [class.single-stat]="isAssignee()">
+      <!-- Project Owner Stats -->
+      <ng-container *ngIf="isOwner()">
+        <div class="stat-item">
+          <span class="stat-value">{{ userProfile?.projectsCreated || 0 }}</span>
+          <span class="stat-label">Projects Created</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">{{ userProfile?.issuesCreated || 0 }}</span>
+          <span class="stat-label">Issues Created</span>
+        </div>
+      </ng-container>
+
+      <!-- Assignee Stats -->
+      <ng-container *ngIf="isAssignee()">
+        <div class="stat-item single">
+          <span class="stat-value">{{ userProfile?.issuesAssigned || 0 }}</span>
+          <span class="stat-label">Issues Assigned</span>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav class="sidebar-nav">
+    <a 
+      *ngFor="let item of menuItems"
+      [routerLink]="item.route"
+      class="nav-item"
+      [class.active]="item.active"
+      (click)="onMenuItemClick(item)"
+    >
+      <i [class]="item.icon"></i>
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <!-- Logout Button -->
+  <button class="logout-btn" (click)="onLogout()">
+    <i class="fas fa-sign-out-alt"></i>
+    <span>Logout</span>
+  </button>
+
+</aside>

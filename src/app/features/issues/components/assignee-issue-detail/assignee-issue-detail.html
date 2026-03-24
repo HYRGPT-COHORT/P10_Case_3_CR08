@@ -1,0 +1,167 @@
+<!-- Main Container -->
+<div class="issue-details-container">
+  
+  <!-- Sidebar -->
+  <app-sidebar
+    [userProfile]="userProfile"
+    [menuItems]="menuItems">
+  </app-sidebar>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-container">
+      <i class="fas fa-spinner fa-spin loading-icon"></i>
+      <p>Loading issue details...</p>
+    </div>
+
+    <!-- Issue Details -->
+    <div *ngIf="!isLoading && issue" class="details-wrapper">
+      
+      <!-- Breadcrumb Navigation -->
+      <div class="breadcrumb">
+        <a [routerLink]="['/dashboard/assignee']" class="breadcrumb-link">
+          Issue Dashboard
+        </a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">Issue Details</span>
+      </div>
+
+      <!-- Two Column Layout -->
+      <div class="content-layout">
+        
+        <!-- Left Panel - Issue Details -->
+        <div class="left-panel">
+          
+          <!-- Issue Summary/Title -->
+          <div class="title-section">
+            <h1 class="issue-title">{{ issue.summary }}</h1>
+          </div>
+
+          <!-- Description Section -->
+          <div class="section description-section">
+            <label class="section-label">Description :</label>
+            <p class="description-text">
+              {{ issue.description || 'No description provided.' }}
+            </p>
+          </div>
+
+          <!-- Details Grid -->
+          <div class="details-grid">
+            
+            <!-- Left Column -->
+            <div class="details-column">
+              
+              <!-- Type -->
+              <div class="detail-item">
+                <label class="detail-label">Type</label>
+                <span class="detail-value">{{ issue.type }}</span>
+              </div>
+
+              <!-- Tags -->
+              <div class="detail-item">
+                <label class="detail-label">Tags</label>
+                <span class="tag-badge">{{ issue.tags || 'No tags' }}</span>
+              </div>
+
+              <!-- Story Points -->
+              <div class="detail-item">
+                <label class="detail-label">Story Points</label>
+                <span class="detail-value">{{ issue.storyPoint || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="details-column">
+              
+              <!-- Sprint -->
+              <div class="detail-item">
+                <label class="detail-label">Sprint</label>
+                <span class="detail-value">{{ issue.sprint || 'N/A' }}</span>
+              </div>
+
+              <!-- Priority -->
+              <div class="detail-item">
+                <label class="detail-label">Priority</label>
+                <span 
+                  class="priority-value" 
+                  [style.color]="getPriorityColor(issue.priority)">
+                  {{ issue.priority }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel - Status Update & Metadata -->
+        <div class="right-panel">
+          
+          <!-- Status Update Section -->
+          <div class="status-update-card">
+            <h3 class="status-card-title">Update Status</h3>
+            
+            <div class="status-selector">
+              <label class="status-label">Current Status</label>
+              <select 
+                class="status-dropdown"
+                [(ngModel)]="selectedStatus"
+                (change)="onStatusChange()">
+                <option 
+                  *ngFor="let option of statusOptions" 
+                  [value]="option.value">
+                  {{ option.label }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Save Button -->
+            <button 
+              class="save-button"
+              [disabled]="!hasStatusChanged || isSaving"
+              (click)="onSaveUpdates()">
+              <i *ngIf="isSaving" class="fas fa-spinner fa-spin"></i>
+              <span *ngIf="!isSaving">Save Status</span>
+              <span *ngIf="isSaving">Saving...</span>
+            </button>
+          </div>
+
+          <!-- Metadata Info -->
+          <div class="metadata-section">
+            
+            <!-- Assignee in Right Panel Metadata -->
+            <div class="metadata-item">
+              <label class="metadata-label">Assignee</label>
+              <span class="metadata-value">
+                {{ issue.assignee?.username || 'Unassigned' }}
+              </span>
+            </div>
+
+
+            <!-- Created On --> 
+            <div class="metadata-item">
+              <label class="metadata-label">Created On</label>
+              <span class="metadata-value">{{ formatDate(issue.createdAt) }}</span>
+            </div>
+
+            <!-- Last Updated -->
+            <div class="metadata-item">
+              <label class="metadata-label">Last Updated</label>
+              <span class="metadata-value">{{ formatDateTime(issue.updatedAt) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="!isLoading && !issue" class="error-container">
+      <i class="fas fa-exclamation-circle error-icon"></i>
+      <p>Issue not found</p>
+      <button class="back-button" (click)="goBackToDashboard()">
+        <i class="fas fa-arrow-left"></i>
+        Back to Dashboard
+      </button>
+    </div>
+  </div>
+</div>

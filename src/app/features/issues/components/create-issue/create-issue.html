@@ -1,0 +1,340 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <app-sidebar 
+    [userProfile]="userProfile" 
+    [menuItems]="menuItems">
+  </app-sidebar>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Header -->
+    <app-dashboard-header 
+      projectName="Deloitte Engineering">
+    </app-dashboard-header>
+
+    <!-- Create Issue Form -->
+    <div class="content-area">
+      <div class="form-container">
+        <h1 class="form-title">Create Issue</h1>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="error-banner">
+          <i class="fas fa-exclamation-circle"></i>
+          <pre style="white-space: pre-wrap; margin: 0;">{{ errorMessage }}</pre>
+        </div>
+
+        <!-- Form -->
+        <form [formGroup]="createIssueForm" (ngSubmit)="onSubmit()">
+          <div class="form-grid">
+            <!-- LEFT COLUMN -->
+            <div class="form-column">
+              <!-- Summary -->
+              <div class="form-group">
+                <label for="summary" class="form-label">
+                  Summary <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="summary"
+                  formControlName="summary"
+                  class="form-control"
+                  [class.is-invalid]="hasError('summary', 'required') || hasError('summary', 'invalidCharacters') || hasError('summary', 'maxlength')"
+                  placeholder="Enter summary"
+                />
+                <div class="validation-messages">
+                  <small *ngIf="hasError('summary', 'required')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Summary is required
+                  </small>
+                  <small *ngIf="hasError('summary', 'invalidCharacters')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Only letters, numbers, spaces, and special characters (-, /, |, .) are allowed
+                  </small>
+                  <small *ngIf="hasError('summary', 'maxlength')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Summary cannot exceed 150 characters
+                  </small>
+                </div>
+              </div>
+
+              <!-- Project -->
+              <div class="form-group">
+                <label for="project" class="form-label">
+                  Project <span class="required">*</span>
+                </label>
+                <select
+                  id="project"
+                  formControlName="project"
+                  class="form-control"
+                  [class.is-invalid]="hasError('project', 'required')"
+                  [disabled]="isLoadingProjects"
+                >
+                  <option value="" disabled selected>
+                    {{ isLoadingProjects ? 'Loading projects...' : 'Select project' }}
+                  </option>
+                  <!-- ✅ Updated: Use projectId instead of id -->
+                  <option *ngFor="let project of projects" [ngValue]="project.id">
+                    {{ project.name }}
+                  </option>
+                </select>
+                <div class="validation-messages">
+                  <small *ngIf="hasError('project', 'required')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Project is required
+                  </small>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="form-group">
+                <label for="description" class="form-label">
+                  Description
+                </label>
+                <textarea
+                  id="description"
+                  formControlName="description"
+                  class="form-control"
+                  [class.is-invalid]="hasError('description', 'maxlength')"
+                  rows="4"
+                  placeholder="Enter description"
+                ></textarea>
+                <div class="validation-messages">
+                  <small *ngIf="hasError('description', 'maxlength')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Description cannot exceed 500 characters
+                  </small>
+                </div>
+              </div>
+
+              <!-- Assignee -->
+              <div class="form-group">
+                <label for="assignee" class="form-label">
+                  Assignee <span class="required-asterisk">*</span>
+                </label>
+                <select 
+                  id="assignee" 
+                  formControlName="assignee" 
+                  class="form-select"
+                  [class.input-error]="hasError('assignee', 'required')"
+                >
+                  <option value="" disabled>Select Assignee</option>
+                  <option 
+                    *ngFor="let assignee of assignees" 
+                    [ngValue]="assignee.id"
+                  >
+                    {{ assignee.username }} ({{ assignee.email }})
+                  </option>
+                </select>
+
+                <p class="error-message" *ngIf="hasError('assignee', 'required')">
+                  Please select an assignee for this issue
+                </p>
+                
+                <p class="field-hint">
+                  <i class="fas fa-info-circle"></i>
+                  The person responsible for completing this issue
+                </p>
+              </div>
+
+              <!-- Sprint -->
+              <div class="form-group">
+                <label for="sprint" class="form-label">
+                  Sprint <span class="optional-text">(Optional)</span>
+                </label>
+                <input
+                  type="number"
+                  id="sprint"
+                  formControlName="sprint"
+                  class="form-control"
+                  [class.is-invalid]="hasError('sprint', 'pattern')"
+                  placeholder="e.g., 7"
+                  min="1"
+                />
+                <small class="form-text text-muted">
+                  ℹ️ Enter sprint number (e.g., 7) - will be formatted as "Sprint 7". Leave empty for "Backlog"
+                </small>
+                <div class="validation-messages">
+                  <small *ngIf="hasError('sprint', 'pattern')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Sprint must be a positive number
+                  </small>
+                </div>
+              </div>
+
+              <!-- Status -->
+              <div class="form-group">
+                <label for="status" class="form-label">
+                  Status <span class="required">*</span>
+                </label>
+                <select
+                  id="status"
+                  formControlName="status"
+                  class="form-control"
+                  [class.is-invalid]="hasError('status', 'required')"
+                >
+                  <option value="" disabled selected>Select status</option>
+                  <option *ngFor="let status of statusOptions" [value]="status.value">
+                    {{ status.label }}
+                  </option>
+                </select>
+                <div class="validation-messages">
+                  <small *ngIf="hasError('status', 'required')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Status is required
+                  </small>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="form-column">
+              <!-- Type -->
+              <div class="form-group">
+                <label for="type" class="form-label">
+                  Type <span class="required">*</span>
+                </label>
+                <select
+                  id="type"
+                  formControlName="type"
+                  class="form-control"
+                  [class.is-invalid]="hasError('type', 'required')"
+                >
+                  <option value="" disabled selected>Select type</option>
+                  <option *ngFor="let type of typeOptions" [value]="type.value">
+                    {{ type.label }}
+                  </option>
+                </select>
+                <div class="validation-messages">
+                  <small *ngIf="hasError('type', 'required')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Type is required
+                  </small>
+                </div>
+              </div>
+
+              <!-- Priority -->
+              <div class="form-group">
+                <label for="priority" class="form-label">
+                  Priority <span class="required">*</span>
+                </label>
+                <select
+                  id="priority"
+                  formControlName="priority"
+                  class="form-control"
+                  [class.is-invalid]="hasError('priority', 'required')"
+                >
+                  <option value="" disabled selected>Select priority</option>
+                  <option *ngFor="let priority of priorityOptions" [value]="priority.value">
+                    {{ priority.label }}
+                  </option>
+                </select>
+                <div class="validation-messages">
+                  <small *ngIf="hasError('priority', 'required')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Priority is required
+                  </small>
+                </div>
+              </div>
+
+              <!-- Tags -->
+              <div class="form-group">
+                <label for="tags" class="form-label">
+                  Tags <span class="optional-text">(Optional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="tags"
+                  formControlName="tags"
+                  class="form-control"
+                  [class.is-invalid]="hasError('tags', 'maxlength')"
+                  placeholder="e.g., frontend, backend, api"
+                />
+                <small class="form-text text-muted">
+                  ⚠️ Only letters, numbers, and commas allowed. Special characters (/, -, etc.) will be removed
+                </small>
+                <div class="validation-messages">
+                  <small *ngIf="hasError('tags', 'maxlength')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Tags cannot exceed 100 characters
+                  </small>
+                </div>
+                <!-- ✅ Added: Example of valid/invalid tags -->
+                <div class="text-muted mt-1" style="font-size: 0.8rem;">
+                  <strong style="color: #28a745;">✓ Valid:</strong> "frontend, backend, api"<br>
+                  <strong style="color: #dc3545;">✗ Invalid:</strong> "UI/UX" → cleaned to "UIUX"
+                </div>
+              </div>
+
+              <!-- Story Point -->
+              <div class="form-group">
+                <label for="storyPoint" class="form-label">
+                  Story Point <span class="optional-text">(Optional)</span>
+                </label>
+                <input
+                  type="number"
+                  id="storyPoint"
+                  formControlName="storyPoint"
+                  class="form-control"
+                  [class.is-invalid]="hasError('storyPoint', 'notANumber') || hasError('storyPoint', 'notPrime')"
+                  placeholder="e.g., 2, 3, 5, 8, 13"
+                  min="1"
+                />
+                <div class="validation-messages">
+                  <small *ngIf="hasError('storyPoint', 'notANumber')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Story point must be a positive number
+                  </small>
+                  <small *ngIf="hasError('storyPoint', 'notPrime')" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Story point must be a prime number (e.g., 2, 3, 5, 7, 11, 13...)
+                  </small>
+                </div>
+              </div>
+
+              <!-- ✅ Added: Due Date field -->
+              <div class="form-group">
+                <label for="dueDate" class="form-label">
+                  Due Date <span class="optional-text">(Optional)</span>
+                </label>
+                <input
+                  type="date"
+                  id="dueDate"
+                  formControlName="dueDate"
+                  class="form-control"
+                  [min]="getTodayDate()"
+                />
+                <small class="form-text text-muted">
+                  Set a deadline for this issue
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="createIssueForm.invalid || isSubmitting"
+            >
+              <span *ngIf="!isSubmitting">
+                <i class="fas fa-plus-circle"></i> CREATE ISSUE
+              </span>
+              <span *ngIf="isSubmitting">
+                <i class="fas fa-spinner fa-spin"></i> CREATING...
+              </span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              (click)="onReset()"
+              [disabled]="isSubmitting"
+            >
+              <i class="fas fa-redo"></i> RESET
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<div class="empty-state">
+  <div class="empty-state-content">
+    <i [class]="icon"></i>
+    <h2>{{ title }}</h2>
+    <p>{{ message }}</p>
+    
+    <!-- Action Button (Link) -->
+    <a 
+      *ngIf="actionLabel && actionRoute"
+      [routerLink]="actionRoute"
+      class="action-btn"
+    >
+      {{ actionLabel }}
+    </a>
+
+    <!-- Action Button (Click) -->
+    <button 
+      *ngIf="actionLabel && !actionRoute"
+      class="action-btn"
+      (click)="onActionClick()"
+    >
+      {{ actionLabel }}
+    </button>
+  </div>
+</div>

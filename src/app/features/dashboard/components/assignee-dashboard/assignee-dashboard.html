@@ -1,0 +1,69 @@
+<div class="dashboard-layout">
+  <!-- Sidebar -->
+  <app-sidebar
+    [userProfile]="userProfile"
+    [menuItems]="menuItems"
+  />
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    <!-- Header -->
+    <app-dashboard-header
+      title="Issue Tracking System"
+      searchPlaceholder="Search issue by summary or description"
+      (searchChange)="onSearchChange($event)"
+    />
+
+    <!-- Content Area -->
+    <div class="dashboard-content">
+      <!-- Loading State -->
+      <div class="loading-state" *ngIf="isLoading">
+        <div class="spinner"></div>
+        <p>Loading your issues...</p>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div class="assignee-dashboard" *ngIf="!isLoading">
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="header-content">
+            <h1 class="page-title">My Assigned Issues</h1>
+            <p class="page-subtitle">Track and manage your assigned tasks</p>
+          </div>
+        </div>
+
+        
+        <!-- No Issues Empty State -->
+        <app-empty-state
+          *ngIf="filteredIssues.length === 0 && !searchText"
+          icon="fas fa-inbox"
+          title="No Issues Assigned"
+          message="You don't have any issues assigned to you at the moment. Check back later or contact your project owner."
+        />
+
+        <!-- No Search Results -->
+        <app-empty-state
+          *ngIf="filteredIssues.length === 0 && searchText"
+          icon="fas fa-search"
+          title="No Issues Found"
+          [message]="'No issues match your search: ' + searchText"
+        />
+
+        <!-- Kanban Board -->
+        <div class="kanban-section" *ngIf="filteredIssues.length > 0">
+          <div class="board-header">
+            <h2 class="board-title">
+              <i class="fas fa-columns"></i>
+              Issue Board
+            </h2>
+          </div>
+
+          <app-kanban-board
+            [issues]="filteredIssues"
+            (issueClick)="onIssueClick($event)"
+          />
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

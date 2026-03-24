@@ -1,0 +1,172 @@
+<div class="dashboard-layout">
+  <!-- Sidebar -->
+  <app-sidebar
+    [userProfile]="userProfile"
+    [menuItems]="menuItems"
+  />
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    <!-- Header -->
+    <app-dashboard-header
+      title="Issue Tracking System"
+      searchPlaceholder="Search issue by summary or description"
+      (searchChange)="onSearchChange($event)"
+    />
+
+    <!-- Content Area -->
+    <div class="dashboard-content">
+      <!-- Loading State -->
+      <div class="loading-state" *ngIf="isLoading">
+        <div class="spinner"></div>
+        <p>Loading project details...</p>
+      </div>
+
+      <!-- Project Not Found -->
+      <app-empty-state
+        *ngIf="!isLoading && !project"
+        icon="fas fa-exclamation-circle"
+        title="Project Not Found"
+        message="The project you're looking for doesn't exist or you don't have access to it"
+        actionLabel="Back to Dashboard"
+        (actionClick)="onBackToDashboard()"
+      />
+
+      <!-- Project Details -->
+      <div class="project-details" *ngIf="!isLoading && project">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+          <button class="back-btn" (click)="onBackToDashboard()">
+            <i class="fas fa-arrow-left"></i>
+            Back to Projects
+          </button>
+        </div>
+
+        <!-- Project Header -->
+        <div class="project-header">
+          <div class="header-left">
+            <div class="project-icon">
+              <i class="fas fa-folder-open"></i>
+            </div>
+            <div class="project-info">
+              <h1 class="project-title">{{ project.name }}</h1>
+              <p class="project-description">{{ project.description || 'No description' }}</p>
+              <div class="project-meta">
+                <span class="meta-item">
+                  <i class="far fa-calendar"></i>
+                  {{ formatDate(project.startDate) }} - {{ formatDate(project.endDate) }}
+                </span>
+              </div>
+            </div>
+          </div>
+          <button class="create-issue-btn" (click)="onCreateIssue()">
+            <i class="fas fa-plus"></i>
+            Create Issue
+          </button>
+        </div>
+
+        <!-- Project Statistics -->
+        <div class="project-stats">
+          <div class="stat-card total">
+            <div class="stat-icon">
+              <i class="fas fa-tasks"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-value">{{ stats.total }}</h3>
+              <p class="stat-label">Total Issues</p>
+            </div>
+          </div>
+
+          <div class="stat-card todo">
+            <div class="stat-icon">
+              <i class="fas fa-clipboard-list"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-value">{{ stats.todo }}</h3>
+              <p class="stat-label">To Do</p>
+            </div>
+          </div>
+
+          <div class="stat-card development">
+            <div class="stat-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-value">{{ stats.development }}</h3>
+              <p class="stat-label">Development</p>
+            </div>
+          </div>
+
+          <div class="stat-card testing">
+            <div class="stat-icon">
+              <i class="fas fa-flask"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-value">{{ stats.testing }}</h3>
+              <p class="stat-label">Testing</p>
+            </div>
+          </div>
+
+          <div class="stat-card completed">
+            <div class="stat-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-value">{{ stats.completed }}</h3>
+              <p class="stat-label">Completed</p>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="stat-card progress">
+            <div class="stat-content full-width">
+              <div class="progress-header">
+                <p class="stat-label">Completion Progress</p>
+                <h3 class="stat-value">{{ getCompletionPercentage() }}%</h3>
+              </div>
+              <div class="progress-bar-container">
+                <div 
+                  class="progress-bar-fill" 
+                  [style.width.%]="getCompletionPercentage()"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanban Board Title -->
+        <div class="board-header">
+          <h2 class="board-title">
+            <i class="fas fa-columns"></i>
+            Issue Board
+          </h2>
+        </div>
+
+        <!-- No Issues Empty State -->
+        <app-empty-state
+          *ngIf="filteredIssues.length === 0 && !searchText"
+          icon="fas fa-clipboard"
+          title="No Issues Yet"
+          message="Start tracking work by creating your first issue for this project"
+          actionLabel="Create First Issue"
+          (actionClick)="onCreateIssue()"
+        />
+
+        <!-- No Search Results -->
+        <app-empty-state
+          *ngIf="filteredIssues.length === 0 && searchText"
+          icon="fas fa-search"
+          title="No Issues Found"
+          [message]="'No issues match your search: ' + searchText"
+        />
+
+        <!-- Kanban Board -->
+        <app-kanban-board
+          *ngIf="filteredIssues.length > 0"
+          [issues]="filteredIssues"
+          (issueClick)="onIssueClick($event)"
+        />
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,39 @@
+<div class="issue-card" (click)="onCardClick()">
+  <!-- Header: ID + Date -->
+  <div class="card-header">
+    <span class="issue-id">Id: {{ issue.id }}</span>
+    <div class="issue-date">
+    <i class="far fa-calendar-alt"></i>
+    <span>{{ formatDate(issue.createdAt) }}</span>
+    </div>
+  </div>
+
+  <!-- Title (Bold) -->
+  <h3 class="issue-title">{{ issue.summary }}</h3>
+
+  <!-- Description (2-3 lines, gray) -->
+  <p class="issue-description" *ngIf="issue.description">
+    {{ issue.description }}
+  </p>
+
+  <!-- Footer: Assignee + Priority -->
+  <div class="card-footer">
+    <!-- Assignee Section -->
+    <div class="assignee-section">
+      <app-avatar [user]="issue.assignee" size="small"></app-avatar>
+      <span class="assignee-name" [class.unassigned]="!issue.assignee">
+        {{ issue.assignee?.username || 'Unassigned' }}
+      </span>
+    </div>
+
+    <!-- Priority Badge -->
+    <span 
+      class="priority-badge"
+      [ngClass]="'priority-' + issue.priority.toLowerCase()"
+      [style.background-color]="getPriorityColor(issue.priority)"
+    >
+      {{ getPriorityDisplay(issue.priority) }}
+    </span>
+  </div>
+
+</div>
